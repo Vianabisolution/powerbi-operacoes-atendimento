@@ -43,6 +43,36 @@ Transformar dados operacionais em informações gerenciais, permitindo acompanha
 
 Apresentação e acesso ao painel de operações.
 
+![Capa do dashboard](./Capa.png)
+
+### 2. Visão geral dos atendimentos
+
+Monitoramento dos canais de atendimento, reclamações e evolução diária dos indicadores.
+
+![Visão geral dos atendimentos](./Vis%C3%A3o%20geral.png)
+
+### 3. Gestão de chamados
+
+Análise de chamados em aberto e concluídos, distribuição por analista e desempenho por loja.
+
+![Gestão de chamados](./Chamados.png)
+
+### 4. Detalhamento de chamados
+
+Análise individual da carga operacional e indicadores de alerta.
+
+![Detalhamento de chamados](./Detalhamento.png)
+
+## Apresentação completa em PDF
+
+[Acessar apresentação do projeto em PDF](./Dashboard_Operacoes_Atendimento_Portfolio.pdf)
+
+
+
+### 1. Capa
+
+Apresentação e acesso ao painel de operações.
+
 ### 2. Visão geral dos atendimentos
 
 Monitoramento dos canais de atendimento, reclamações e evolução diária dos indicadores.
