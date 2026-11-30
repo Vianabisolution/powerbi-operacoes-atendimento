@@ -104,3 +104,148 @@ Business Intelligence | Análise de Dados | Power BI | SQL
 ---
 
 Viana BI Solutions
+
+
+---
+
+## Documentação técnica
+
+### Modelagem de dados
+
+O modelo é composto por nove tabelas, organizadas para análise de indicadores operacionais e de atendimento.
+
+- Dimensão Calendario compartilhada.
+- Sete relacionamentos ativos.
+- Cardinalidade de um para muitos (1:N).
+- Propagação de filtros unidirecional.
+- Tabela BASE mantida sem relacionamento direto.
+- Estrutura compatível com modelagem do tipo constelação de fatos.
+
+### ETL — Power Query
+
+Durante o processo de extração, transformação e carregamento dos dados, foram utilizadas as seguintes operações:
+
+- Importação de dados de arquivos Excel.
+- Remoção de linhas desnecessárias.
+- Promoção de cabeçalhos.
+- Alteração dos tipos de dados.
+- Seleção de colunas relevantes.
+- Criação de coluna condicional.
+- Organização das tabelas para análise.
+- Verificação das dependências entre consultas.
+
+### Medidas DAX
+
+#### Chamados concluídos
+
+```dax
+CHAMADOS CONCLUIDOS =
+CALCULATE(
+    COUNT(CHAMADOS[STATUS CHAMADOS]),
+    FILTER(
+        CHAMADOS,
+        CHAMADOS[STATUS CHAMADOS] = "CONCLUÍDO"
+    )
+)
+```
+
+Contabiliza os registros classificados como concluídos.
+
+#### Chamados em aberto
+
+```dax
+CHAMADOS EM ABERTO =
+CALCULATE(
+    COUNT(CHAMADOS[STATUS CHAMADOS]),
+    FILTER(
+        CHAMADOS,
+        CHAMADOS[STATUS CHAMADOS] = "EM ABERTO"
+    )
+)
+```
+
+Permite acompanhar os chamados pendentes de resolução.
+
+#### Total de chamados
+
+```dax
+tt chamados =
+COUNTA(CHAMADOS[EMPRESA QUE ABRIU])
+```
+
+Contabiliza os registros com a empresa solicitante preenchida.
+
+#### Alerta operacional
+
+```dax
+LIMITE DE CHAMADOS =
+IF(
+    [CHAMADOS EM ABERTO] >= 4,
+    "RED",
+    "GREEN"
+)
+```
+
+Define a cor de alerta conforme o volume de chamados em aberto.
+
+#### Limites de referência
+
+```dax
+ALTO = 4.0
+
+MEDIO = 2.0
+
+BAIXO = 0.0
+```
+
+Medidas constantes utilizadas como referências para indicadores operacionais.
+
+### Troubleshooting — Diagnóstico e resolução de problemas
+
+Durante a revisão técnica do projeto, foi identificado um erro de conexão com a fonte de dados:
+
+`DataSource.NotFound`
+
+O problema estava relacionado à alteração do caminho do arquivo Excel utilizado como fonte.
+
+Procedimentos realizados:
+
+1. Identificação das consultas afetadas.
+2. Análise das configurações da fonte de dados.
+3. Correção do caminho do arquivo Excel.
+4. Verificação das dependências entre consultas.
+5. Atualização das visualizações do Power Query.
+6. Aplicação das alterações ao modelo.
+7. Teste de propagação dos filtros de calendário.
+8. Validação da abertura do arquivo PBIX disponibilizado no GitHub.
+
+### Testes de funcionamento
+
+- Validação dos relacionamentos ativos.
+- Verificação da resposta dos indicadores aos filtros de data.
+- Conferência dos registros da tabela CHAMADOS.
+- Revisão de sete medidas DAX.
+- Teste de abertura do arquivo publicado no GitHub.
+
+### Melhorias futuras
+
+- Otimização das medidas de contagem.
+- Centralização dos limites operacionais em medidas reutilizáveis.
+- Parametrização do caminho da fonte de dados.
+- Revisão dos títulos e da formatação condicional dos gráficos.
+- Atualização das imagens e da apresentação em PDF.
+
+## Download — Versão atualizada
+
+[Baixar projeto Power BI — Versão 2](Dashboard_Operacoes_Atendimento_v2.pbix)
+
+O arquivo pode ser aberto no Power BI Desktop. Para atualizar os dados, será necessário ter acesso à fonte Excel correspondente e configurar seu caminho.
+
+A versão 2 incorpora a correção da conexão com a fonte de dados. As imagens e o PDF anteriores representam a versão inicial do projeto.
+
+---
+
+Projeto educacional desenvolvido por Daniel Viana, como parte do portfólio de Business Intelligence e Análise de Dados.
+
+
+
