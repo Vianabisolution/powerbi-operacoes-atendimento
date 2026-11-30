@@ -227,13 +227,23 @@ Procedimentos realizados:
 - Revisão de sete medidas DAX.
 - Teste de abertura do arquivo publicado no GitHub.
 
+
+### Melhorias implementadas — Versão 2
+
+- Correção da conexão com a fonte de dados Excel.
+- Correção dos títulos dos gráficos de chamados por loja e por analista.
+- Aplicação de formatação condicional dinâmica utilizando DAX.
+- Reutilização da medida LIMITE DE CHAMADOS.
+- Teste das regras de alerta operacional.
+- Atualização das imagens do dashboard.
+- Atualização da apresentação em PDF.
+
 ### Melhorias futuras
 
 - Otimização das medidas de contagem.
 - Centralização dos limites operacionais em medidas reutilizáveis.
 - Parametrização do caminho da fonte de dados.
-- Revisão dos títulos e da formatação condicional dos gráficos.
-- Atualização das imagens e da apresentação em PDF.
+- Ampliação dos indicadores de desempenho operacional.
 
 ## Download — Versão atualizada
 
@@ -241,7 +251,7 @@ Procedimentos realizados:
 
 O arquivo pode ser aberto no Power BI Desktop. Para atualizar os dados, será necessário ter acesso à fonte Excel correspondente e configurar seu caminho.
 
-A versão 2 incorpora a correção da conexão com a fonte de dados. As imagens e o PDF anteriores representam a versão inicial do projeto.
+A versão 2 incorpora a correção da conexão com a fonte de dados, a revisão dos títulos dos gráficos e a aplicação de formatação condicional dinâmica utilizando DAX. A apresentação em PDF e as imagens de Chamados e Detalhamento foram atualizadas para acompanhar as melhorias realizadas.
 
 ---
 
